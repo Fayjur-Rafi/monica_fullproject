@@ -27,6 +27,8 @@ class ContactFactory extends Factory
             'first_name' => 'Regis',
             'last_name' => 'Troyat',
             'can_be_deleted' => true,
+            'is_favorite' => false,
+            'personal_note' => null,
             'prefix' => 'Dr.',
             'suffix' => 'III',
             'gender_id' => fn (array $properties) => Gender::factory()->create([

@@ -177,6 +177,44 @@ We are also fortunate to have an amazing [community of developers](https://githu
 
 Monica makes use of numerous open-source projects and we are deeply grateful. We hope that by offering Monica as a free, open-source project, we can help others in the same way these programs have helped us.
 
+## Assignment Notes
+
+This branch contains the implementation for the Envobyte intern assignment.
+
+### Setup instructions
+
+1. Install PHP dependencies:
+   - `composer install --ignore-platform-req=php --ignore-platform-req=ext-intl`
+2. Copy the environment file and generate an application key:
+   - `cp .env.example .env`
+   - `php artisan key:generate`
+3. Run the migrations and seed the database:
+   - `php artisan migrate --force`
+   - `php artisan db:seed --class=DatabaseSeeder`
+4. Start the local server:
+   - `php artisan serve`
+
+### Implementation approach
+
+- Added `is_favorite` and `personal_note` to contacts through a dedicated migration.
+- Implemented API endpoints for listing favorites, toggling favorite state, updating notes, retrieving contact details, and returning contact statistics.
+- Extended the contact listing API to support `favorite` and `search` query parameters while keeping pagination intact.
+- Added feature tests covering favorite toggling, note updates, and filtering by favorite status.
+
+### Assumptions
+
+- Contacts are scoped to the authenticated user’s account, matching the existing Monica account-based model.
+- The API uses the existing Sanctum authentication flow already present in Monica.
+
+### Limitations and trade-offs
+
+- The implementation keeps the favorite state on the contact record directly for simplicity and to stay close to the existing Monicahq data model.
+- The response payloads are intentionally minimal so they are easy to extend later.
+
+### Estimated time spent
+
+Approximately 5 hours.
+
 ## License
 
 Copyright © 2016–2023

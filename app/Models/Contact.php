@@ -56,6 +56,8 @@ class Contact extends VCardResource
         'company_id',
         'job_position',
         'listed',
+        'is_favorite',
+        'personal_note',
         'file_id',
         'religion_id',
         'vcard',
@@ -75,6 +77,7 @@ class Contact extends VCardResource
         'vault_id' => 'string',
         'can_be_deleted' => 'boolean',
         'listed' => 'boolean',
+        'is_favorite' => 'boolean',
         'show_quick_facts' => 'boolean',
         'last_updated_at' => 'datetime',
     ];
